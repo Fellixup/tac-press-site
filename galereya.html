@@ -400,6 +400,14 @@ window.dataLayer = window.dataLayer || [];
   var GTM_ID = 'GTM-5NXNQ89Q';
   function track(ev, p){ var o = {event: ev}; for (var k in p) o[k] = p[k]; dataLayer.push(o); }
   window.tacTrack = track;
+  // remember where the visitor came from (ad UTM tags / click ids) for the lead message
+  var KEYS = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','fbclid','yclid'];
+  try {
+    var q = new URLSearchParams(location.search), got = {}, any = false;
+    KEYS.forEach(function(k){ var x = q.get(k); if (x) { got[k] = x.slice(0, 120); any = true; } });
+    if (any) sessionStorage.setItem('tac_utm', JSON.stringify(got));
+  } catch (e) {}
+  window.tacUTM = function(){ try { return JSON.parse(sessionStorage.getItem('tac_utm')) || {}; } catch (e) { return {}; } };
   function place(el){
     if (el.closest('.callbar')) return 'sticky_bar';
     if (el.closest('header')) return 'header';
@@ -410,7 +418,6 @@ window.dataLayer = window.dataLayer || [];
     var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
     var h = a.getAttribute('href'), ev =
       /^tel:/.test(h) ? 'click_phone' :
-      /(^|\/\/)(wa\.me|api\.whatsapp\.com)\//.test(h) ? 'click_whatsapp' :
       /(^|\/\/)t\.me\//.test(h) ? 'click_telegram' : '';
     if (ev) track(ev, {click_location: place(a), link_url: h});
   }, true);

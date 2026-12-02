@@ -18,6 +18,16 @@
 		-Server
 	}
 
+	# Formadan kelgan arizalar Telegram'ga yuboriladi (lead/ servisi)
+	handle /api/lead {
+		request_body {
+			max_size 16KB
+		}
+		reverse_proxy 127.0.0.1:9000 {
+			header_up X-Client-Chain {http.request.header.X-Forwarded-For}
+		}
+	}
+
 	# Rasm va videolar 30 kun brauzer keshida turadi, HTML har safar yangidan tekshiriladi
 	@static path /img/* /video/*
 	header @static Cache-Control "public, max-age=2592000"
