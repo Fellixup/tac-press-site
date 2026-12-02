@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070b24">
-<link rel="icon" href="img/logo.png">
+<link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="alternate" hreflang="ru" href="https://www.tacpress.uz/?lang=ru">
 <link rel="alternate" hreflang="uz" href="https://www.tacpress.uz/?lang=uz">
 <link rel="alternate" hreflang="en" href="https://www.tacpress.uz/?lang=en">
@@ -12,7 +12,9 @@
 <meta name="description" content="TAC Press (Turbo Air Compressor) — производство промышленных ёмкостей в Узбекистане: ёмкости для пропана, расширительные баки, буферные ёмкости и воздушные ресиверы.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap"></noscript>
 <style>
 /* Layout: one dark brand world. A slow-moving navy/royal-blue/gold light field sits behind everything;
    every surface on top is frosted "liquid glass" that bends and catches that light. Gold diagonal
@@ -404,6 +406,39 @@ footer .bar{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;a
   .glass,.btn--glass{background:rgba(22,32,92,.92)}
 }
 </style>
+<script>
+/* Analytics. Every contact click and form submit is pushed to dataLayer as its own event;
+   GTM (GA4, Meta Pixel, Yandex Metrika tags live there) loads after the page has rendered,
+   so it never slows the first screen. Set GTM_ID once and every page picks it up. */
+window.dataLayer = window.dataLayer || [];
+(function(){
+  var GTM_ID = 'GTM-5NXNQ89Q';
+  function track(ev, p){ var o = {event: ev}; for (var k in p) o[k] = p[k]; dataLayer.push(o); }
+  window.tacTrack = track;
+  function place(el){
+    if (el.closest('.callbar')) return 'sticky_bar';
+    if (el.closest('header')) return 'header';
+    if (el.closest('footer')) return 'footer';
+    var s = el.closest('section[id]'); return s ? s.id : 'other';
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var h = a.getAttribute('href'), ev =
+      /^tel:/.test(h) ? 'click_phone' :
+      /(^|\/\/)(wa\.me|api\.whatsapp\.com)\//.test(h) ? 'click_whatsapp' :
+      /(^|\/\/)t\.me\//.test(h) ? 'click_telegram' : '';
+    if (ev) track(ev, {click_location: place(a), link_url: h});
+  }, true);
+  if (!GTM_ID) return;
+  function load(){
+    dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
+    var s = document.createElement('script'); s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
+    document.head.appendChild(s);
+  }
+  if (document.readyState === 'complete') load(); else addEventListener('load', load);
+})();
+</script>
 </head>
 <body>
 
@@ -442,7 +477,7 @@ footer .bar{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;a
   <div class="wrap">
     <nav class="bar glass" aria-label="Основное меню">
       <a class="brand" href="#top" aria-label="TAC Press — на главную">
-        <img src="img/logo.png" alt="" width="40" height="32">
+        <img src="img/logo-80.webp" alt="" width="40" height="32">
         <span><b class="gold-text">TAC PRESS</b><small>TURBO AIR COMPRESSOR</small></span>
       </a>
       <div class="links">
@@ -482,7 +517,7 @@ footer .bar{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;a
       </div>
       <div class="hero-visual rv d2">
         <div class="hero-card glass glass--gold">
-          <div class="pic"><img src="img/receiver.webp" alt="Линейка воздушных ресиверов TAC Press: оцинкованные, синие и белые, вертикальные и горизонтальные" data-i18n-alt="alt.hero" width="1104" height="669"></div>
+          <div class="pic"><img src="img/receiver.webp" srcset="img/receiver-700.webp 700w, img/receiver.webp 1104w" sizes="(max-width: 900px) 92vw, 560px" fetchpriority="high" alt="Линейка воздушных ресиверов TAC Press: оцинкованные, синие и белые, вертикальные и горизонтальные" data-i18n-alt="alt.hero" width="1104" height="669"></div>
           <div class="cap"><div><b data-i18n="hero.capt">Воздушные ресиверы</b><span data-i18n="sub.compressor">для компрессора</span></div><span class="vol" data-i18n="u.p4">0,5 л — 100 м³</span></div>
         </div>
         <div class="float glass f1"><i><svg><use href="#i-doc"/></svg></i><span data-i18n="float.passport">Техпаспорт на каждое изделие</span></div>
@@ -504,7 +539,7 @@ footer .bar{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;a
 
       <div class="products">
         <article class="product glass">
-          <div class="shot"><img src="img/propane.webp" alt="Ёмкость для пропана на раме с газозаправочной колонкой и обвязкой" loading="lazy" width="1300" height="737"></div>
+          <div class="shot"><img src="img/propane.webp" srcset="img/propane-700.webp 700w, img/propane.webp 1300w" sizes="(max-width: 760px) 92vw, 560px" alt="Ёмкость для пропана на раме с газозаправочной колонкой и обвязкой" loading="lazy" width="1300" height="737"></div>
           <div class="body">
             <div class="ptitle"><span class="ico"><svg><use href="#i-flame"/></svg></span><h3><span data-i18n="p1.t">Ёмкость для пропана</span><small data-i18n="p1.s">пропановый баллон</small></h3></div>
             <div class="volume"><span data-i18n="vol.label">Объём</span><b data-i18n="u.p1">2 — 100 м³</b></div>
@@ -514,7 +549,7 @@ footer .bar{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;a
         </article>
 
         <article class="product glass">
-          <div class="shot"><img src="img/expansion.webp" alt="Расширительные баки: синий, красные и белый" loading="lazy" width="905" height="744"></div>
+          <div class="shot"><img src="img/expansion.webp" srcset="img/expansion-700.webp 700w, img/expansion.webp 905w" sizes="(max-width: 760px) 92vw, 560px" alt="Расширительные баки: синий, красные и белый" loading="lazy" width="905" height="744"></div>
           <div class="body">
             <div class="ptitle"><span class="ico"><svg><use href="#i-exp"/></svg></span><h3><span data-i18n="p2.t">Расширительные баки</span><small data-i18n="p2.s">для систем отопления</small></h3></div>
             <div class="volume"><span data-i18n="vol.label">Объём</span><b data-i18n="u.p2">100 — 10 000 л</b></div>
@@ -524,7 +559,7 @@ footer .bar{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;a
         </article>
 
         <article class="product glass">
-          <div class="shot"><img src="img/buffer.webp" alt="Буферные ёмкости в чёрной и серой изоляции" loading="lazy" width="731" height="752"></div>
+          <div class="shot"><img src="img/buffer.webp" srcset="img/buffer-700.webp 700w, img/buffer.webp 731w" sizes="(max-width: 760px) 92vw, 560px" alt="Буферные ёмкости в чёрной и серой изоляции" loading="lazy" width="731" height="752"></div>
           <div class="body">
             <div class="ptitle"><span class="ico"><svg><use href="#i-buf"/></svg></span><h3><span data-i18n="p3.t">Буферная ёмкость</span><small data-i18n="p3.s">бак-аккумулятор</small></h3></div>
             <div class="volume"><span data-i18n="vol.label">Объём</span><b data-i18n="u.p2">100 — 10 000 л</b></div>
@@ -534,7 +569,7 @@ footer .bar{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;a
         </article>
 
         <article class="product glass">
-          <div class="shot"><img src="img/receiver.webp" alt="Воздушные ресиверы разных объёмов" loading="lazy" width="1104" height="669"></div>
+          <div class="shot"><img src="img/receiver.webp" srcset="img/receiver-700.webp 700w, img/receiver.webp 1104w" sizes="(max-width: 760px) 92vw, 560px" alt="Воздушные ресиверы разных объёмов" loading="lazy" width="1104" height="669"></div>
           <div class="body">
             <div class="ptitle"><span class="ico"><svg><use href="#i-gauge"/></svg></span><h3><span data-i18n="p4.t">Воздушный ресивер</span><small data-i18n="sub.compressor">для компрессора</small></h3></div>
             <div class="volume"><span data-i18n="vol.label">Объём</span><b data-i18n="u.p4">0,5 л — 100 м³</b></div>
@@ -714,7 +749,7 @@ footer .bar{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;a
 <footer>
   <div class="wrap">
     <div class="bar">
-      <a class="brand" href="#top"><img src="img/logo.png" alt="" width="40" height="32"><span><b class="gold-text">TAC PRESS</b><small>TURBO AIR COMPRESSOR</small></span></a>
+      <a class="brand" href="#top"><img src="img/logo-80.webp" alt="" width="40" height="32"><span><b class="gold-text">TAC PRESS</b><small>TURBO AIR COMPRESSOR</small></span></a>
       <a class="foot-gal" data-i18n="nav.gallery" href="galereya.html">Галерея</a>
       <span data-i18n="foot.tag">Промышленные ёмкости и баки · Ташкент, Узбекистан</span>
       <span>© <span id="yr">2026</span> TAC Press</span>
@@ -868,10 +903,11 @@ footer .bar{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;a
       btn.textContent = L().selected;
     }
   }
-  document.getElementById('copy-phone').addEventListener('click', function(){ copy('+998 93 818 15 25', this, document.querySelector('.c-item .big')); });
+  document.getElementById('copy-phone').addEventListener('click', function(){ tacTrack('copy_phone', {click_location:'contacts'}); copy('+998 93 818 15 25', this, document.querySelector('.c-item .big')); });
 
   // quote form: builds a ready-to-send request text
   var f = document.getElementById('qform');
+  f.addEventListener('focusin', function once(){ tacTrack('form_start', {form_name:'quote'}); f.removeEventListener('focusin', once); });
   f.addEventListener('submit', function(e){
     e.preventDefault();
     var v = function(id){ return document.getElementById(id).value.trim(); };
@@ -887,10 +923,11 @@ footer .bar{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;a
       R[5] + ': ' + [v('q-name'), v('q-phone')].filter(Boolean).join(', ')];
     if (v('q-note')) lines.push(R[6] + ': ' + v('q-note'));
     document.getElementById('q-text').textContent = lines.join('\n');
+    tacTrack('generate_lead', {form_name:'quote', tank_type: ({'o.r':'air_receiver','o.p':'propane_tank','o.e':'expansion_tank','o.b':'buffer_tank','o.x':'other'})[sel.options[sel.selectedIndex].getAttribute('data-i18n')] || 'other'});
     var res = document.getElementById('q-res'); res.hidden = false;
     res.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block:'nearest'});
   });
-  document.getElementById('q-copy').addEventListener('click', function(){ copy(document.getElementById('q-text').textContent, this, document.getElementById('q-text')); });
+  document.getElementById('q-copy').addEventListener('click', function(){ tacTrack('copy_lead_text', {form_name:'quote'}); copy(document.getElementById('q-text').textContent, this, document.getElementById('q-text')); });
   document.getElementById('yr').textContent = new Date().getFullYear();
 
   // ---------- certificates ----------

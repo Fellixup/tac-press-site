@@ -18,5 +18,11 @@
 		-Server
 	}
 
+	# Rasm va videolar 30 kun brauzer keshida turadi, HTML har safar yangidan tekshiriladi
+	@static path /img/* /video/*
+	header @static Cache-Control "public, max-age=2592000"
+	header /*.html Cache-Control "no-cache"
+	header / Cache-Control "no-cache"
+
 	file_server
 }
