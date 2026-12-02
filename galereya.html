@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070b24">
-<link rel="icon" href="img/logo.png">
+<link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="alternate" hreflang="ru" href="https://www.tacpress.uz/galereya.html?lang=ru">
 <link rel="alternate" hreflang="uz" href="https://www.tacpress.uz/galereya.html?lang=uz">
 <link rel="alternate" hreflang="en" href="https://www.tacpress.uz/galereya.html?lang=en">
@@ -12,7 +12,9 @@
 <meta name="description" content="Реальные фото и видео TAC Press: цех, испытания, готовые ёмкости и отгрузка клиентам.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap"></noscript>
 <style>
 /* Layout: one dark brand world. A slow-moving navy/royal-blue/gold light field sits behind everything;
    every surface on top is frosted "liquid glass" that bends and catches that light. Gold diagonal
@@ -389,6 +391,39 @@ footer .bar{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;a
 @media (prefers-reduced-motion:reduce){.rrow{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.rtrack{animation:none!important}}
 </style>
 
+<script>
+/* Analytics. Every contact click and form submit is pushed to dataLayer as its own event;
+   GTM (GA4, Meta Pixel, Yandex Metrika tags live there) loads after the page has rendered,
+   so it never slows the first screen. Set GTM_ID once and every page picks it up. */
+window.dataLayer = window.dataLayer || [];
+(function(){
+  var GTM_ID = '';
+  function track(ev, p){ var o = {event: ev}; for (var k in p) o[k] = p[k]; dataLayer.push(o); }
+  window.tacTrack = track;
+  function place(el){
+    if (el.closest('.callbar')) return 'sticky_bar';
+    if (el.closest('header')) return 'header';
+    if (el.closest('footer')) return 'footer';
+    var s = el.closest('section[id]'); return s ? s.id : 'other';
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var h = a.getAttribute('href'), ev =
+      /^tel:/.test(h) ? 'click_phone' :
+      /(^|\/\/)(wa\.me|api\.whatsapp\.com)\//.test(h) ? 'click_whatsapp' :
+      /(^|\/\/)t\.me\//.test(h) ? 'click_telegram' : '';
+    if (ev) track(ev, {click_location: place(a), link_url: h});
+  }, true);
+  if (!GTM_ID) return;
+  function load(){
+    dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
+    var s = document.createElement('script'); s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
+    document.head.appendChild(s);
+  }
+  if (document.readyState === 'complete') load(); else addEventListener('load', load);
+})();
+</script>
 </head>
 <body>
 
@@ -424,7 +459,7 @@ footer .bar{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;a
   <div class="wrap">
     <nav class="bar glass" aria-label="Основное меню">
       <a class="brand" href="index.html" aria-label="TAC Press — на главную">
-        <img src="img/logo.png" alt="" width="40" height="32">
+        <img src="img/logo-80.webp" alt="" width="40" height="32">
         <span><b class="gold-text">TAC PRESS</b><small>TURBO AIR COMPRESSOR</small></span>
       </a>
       <div class="links">
@@ -472,7 +507,7 @@ footer .bar{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;a
 <footer>
   <div class="wrap">
     <div class="bar">
-      <a class="brand" href="index.html"><img src="img/logo.png" alt="" width="40" height="32"><span><b class="gold-text">TAC PRESS</b><small>TURBO AIR COMPRESSOR</small></span></a>
+      <a class="brand" href="index.html"><img src="img/logo-80.webp" alt="" width="40" height="32"><span><b class="gold-text">TAC PRESS</b><small>TURBO AIR COMPRESSOR</small></span></a>
       <a class="foot-gal" data-i18n="nav.gallery" href="galereya.html">Галерея</a>
       <span data-i18n="foot.tag">Промышленные ёмкости и баки · Ташкент, Узбекистан</span>
       <span>© <span id="yr">2026</span> TAC Press</span>
