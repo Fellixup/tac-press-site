@@ -5,6 +5,12 @@
 
 :{$PORT:8080} {
 	root * /srv
+
+	# Qo'shimcha domenlar (stalfort.uz, evrokanat.uz) asosiy saytga 301 bilan yo'naltiriladi.
+	# Yo'l saqlanadi: stalfort.uz/galereya.html -> tacpress.uz/galereya.html
+	# www.tacpress.uz ham asosiy domenga o'tadi, Google bitta manzilni indekslasin.
+	@alias host stalfort.uz www.stalfort.uz evrokanat.uz www.evrokanat.uz www.tacpress.uz
+	redir @alias https://tacpress.uz{uri} permanent
 	encode zstd gzip
 
 	header {

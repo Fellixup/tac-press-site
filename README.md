@@ -8,6 +8,7 @@
 - `galereya.html` — отдельная страница галереи (2 ряда видео в формате reels), список файлов в массиве `MEDIA`
 - `video/` — реальные видео для галереи
 - `Dockerfile` + `Caddyfile` — раздача через Caddy на порту `$PORT` (Railway); в `Caddyfile` заголовки безопасности (HSTS и др.). Все ссылки и ресурсы — только `https://` или относительные.
+- Домены `stalfort.uz` и `evrokanat.uz` (и их `www`), а также `www.tacpress.uz` подключены к тому же сервису Railway; `Caddyfile` отдаёт с них 301 на `https://tacpress.uz` с сохранением пути.
 
 Локально: `python3 -m http.server` и открыть http://localhost:8000
 
